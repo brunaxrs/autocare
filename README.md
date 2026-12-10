@@ -93,10 +93,7 @@ npm install
 
 # 4. Inicie o servidor
 node server.js
-```
-
-Acesse em **http://localhost:3000**
-
+---
 ---
 
 <div align="center">
