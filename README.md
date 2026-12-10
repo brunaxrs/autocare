@@ -22,8 +22,7 @@
 
 <br>
 
-<!-- Troque pelo print principal do sistema -->
-<img src="docs/screenshots/banner.png" alt="AutoCare - tela inicial" width="800">
+
 
 </div>
 
@@ -50,27 +49,6 @@ Cada módulo possui **CRUD completo** (criar, listar, editar e excluir):
 | ⚙️ **Peças** | Código, nome, descrição, valor unitário e quantidade em estoque |
 | 📋 **Ordens de Serviço** | Registro e acompanhamento dos serviços realizados |
 
----
-
-## 🔹 Screenshots
-
-<div align="center">
-
-| Início | Clientes |
-|:---:|:---:|
-| <img src="docs/screenshots/index.png" alt="Início"> | <img src="docs/screenshots/clientes.png" alt="Clientes"> |
-
-| Veículos | Peças |
-|:---:|:---:|
-| <img src="docs/screenshots/veiculos.png" alt="Veículos"> | <img src="docs/screenshots/pecas.png" alt="Peças"> |
-
-| Ordem de Serviço |
-|:---:|
-| <img src="docs/screenshots/ordem.png" alt="Ordem de Serviço" width="600"> |
-
-</div>
-
----
 
 ## 🔹 Tecnologias
 
@@ -121,18 +99,10 @@ Acesse em **http://localhost:3000**
 
 ---
 
-## 🔹 Equipe
-
-- Bruna Prado
-- Gustavo da Silva Arenhart
-- Rafaella Eduarda Fernandes Medeiros
-
----
-
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4fc3f7,50:1e5fbf,100:0d1b2a&height=120&section=footer" width="100%" alt="">
 
-Feito com 💙 na **QI Faculdade & Escola Técnica** · Canoas, RS
+
 
 </div>
