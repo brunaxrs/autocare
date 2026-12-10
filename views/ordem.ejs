@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordem de Serviço - AutoCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AutoCare — Sistema de Gestão para Oficina Mecânica</h1>
+        <p>Etapa 2 — Codificação do módulo Ordem de Serviço · Desenvolvimento de Sistemas Web III</p>
+    </header>
+
+    <nav>
+        <button onclick="window.location.href='/'">Cliente</button>
+        <button onclick="window.location.href='/veiculo'">Veículo</button>
+        <button onclick="window.location.href='/pecas'">Peças</button>
+        <button class="active" onclick="window.location.href='/ordem'">Ordem de Serviço</button>
+    </nav>
+
+    <main>
+
+        <!-- ============= TELA DE CONSULTA (READ + DELETE) ============= -->
+        <section class="card" id="tela-consulta">
+            <div class="card-header">
+                <h2>Ordens de serviço cadastradas</h2>
+                <button class="btn btn-primary" onclick="novaOrdem()">+ Nova Ordem</button>
+            </div>
+
+            <div class="busca">
+                <input type="text" id="inputBusca" placeholder="Buscar por nº ou cliente...">
+                <button class="btn btn-secondary" onclick="buscarOrdens()">Buscar</button>
+                <button class="btn btn-secondary" onclick="limparBusca()">Limpar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Cliente</th>
+                        <th>Veículo</th>
+                        <th>Descrição</th>
+                        <th>Data da OS</th>
+                        <th>Status</th>
+                        <th>Valor Total</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaOrdens"></tbody>
+            </table>
+            <p class="empty" id="mensagemVazia" style="display:none;">Nenhuma ordem encontrada.</p>
+        </section>
+
+        <!-- ============= TELA DE CADASTRO / EDIÇÃO (CREATE + UPDATE) ============= -->
+        <section class="card" id="tela-formulario">
+            <div class="card-header">
+                <h2 id="tituloFormulario">Cadastro de ordem de serviço</h2>
+            </div>
+
+            <form id="formOrdem" onsubmit="salvarOrdem(event)">
+                <input type="hidden" id="ordemId">
+
+                <div>
+                    <label for="cliente">Cliente</label>
+                    <select id="cliente" required>
+                        <option value="">Selecione um cliente</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="veiculo">Veículo</label>
+                    <select id="veiculo" required>
+                        <option value="">Selecione um veículo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="data">Data</label>
+                    <input type="date" id="data" required>
+                </div>
+
+                <div>
+                    <label for="status">Status</label>
+                    <select id="status" required>
+                        <option value="Aberta">Aberta</option>
+                        <option value="Concluída">Concluída</option>
+                    </select>
+                </div>
+
+                <div class="full">
+                    <label for="pecaSelecionada">Peças Utilizadas</label>
+
+                    <div class="linha-peca">
+                    
+                        <button type="button" class="btn btn-secondary" onclick="adicionarPeca()">+ Adicionar</button>
+                    </div>
+
+                    <ul id="listaPecas" class="lista-pecas"></ul>
+                </div>
+<div class="campo">
+    <label for="descricao">Descrição do serviço</label>
+    <input
+        type="text"
+        id="descricao"
+        name="descricao"
+        placeholder="Ex.: Troca de óleo e filtro"
+        required
+    >
+</div>
+                <div class="full">
+                    <label for="valorTotal">Valor Total (R$)</label>
+                    <input type="text" id="valorTotal" readonly placeholder="Calculado automaticamente">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cancelarFormulario()">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="ordem.js"></script>
+</body>
+</html>

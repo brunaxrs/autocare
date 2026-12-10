@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peças - AutoCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AutoCare — Sistema de Gestão para Oficina Mecânica</h1>
+        <p>Etapa 2 — Codificação do módulo Peça · Desenvolvimento de Sistemas Web III</p>
+    </header>
+
+    <nav>
+        <button onclick="window.location.href='/'">Cliente</button>
+        <button onclick="window.location.href='/veiculo'">Veículo</button>
+        <button class="active" onclick="window.location.href='/pecas'">Peças</button>
+        <button onclick="window.location.href='/ordem'">Ordem de Serviço</button>
+    </nav>
+
+    <main>
+
+        <!-- ============= TELA DE CONSULTA (READ + DELETE) ============= -->
+   <section class="card" id="tela-consulta">
+            <div class="card-header">
+                <h2>Peças cadastradas</h2>
+                <button class="btn btn-primary" onclick="novaPeca()">+ Nova Peça</button>
+            </div>
+
+            <div class="busca">
+                <input type="text" id="inputBusca" placeholder="Buscar por código ou nome...">
+                <button class="btn btn-secondary" onclick="buscarPecas()">Buscar</button>
+                <button class="btn btn-secondary" onclick="limparBusca()">Limpar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        
+                        <th>Nome</th>
+                        <th>Valor Unitário</th>
+                        <th>Estoque</th>
+                        <th>Ações</th>
+                        
+                    </tr>
+                </thead>
+                <tbody id="tabelaPecas"></tbody>
+            </table>
+            <p class="empty" id="mensagemVazia" style="display:none;">Nenhuma peça encontrada.</p>
+        </section>
+
+        <!-- ============= TELA DE CADASTRO / EDIÇÃO (CREATE + UPDATE) ============= -->
+        <section class="card" id="tela-formulario">
+            <div class="card-header">
+                <h2 id="tituloFormulario">Cadastro de peças</h2>
+            </div>
+
+            <form id="formPeca" onsubmit="salvarPeca(event)">
+                <input type="hidden" id="pecaId">
+
+
+                <div>
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" required placeholder="Nome da peça">
+                </div>
+
+                <div>
+                    <label for="valorUnitario">Valor Unitário (R$)</label>
+                    <input type="number" id="valorUnitario" required min="0" step="0.01" placeholder="0,00">
+                </div>
+
+                <div class="full">
+                    <label for="estoque">Quantidade Disponível</label>
+                    <input type="number" id="estoque" required min="0" step="1" placeholder="Ex: 10">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cancelarFormulario()">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="pecas.js"></script>
+</body>
+</html>
